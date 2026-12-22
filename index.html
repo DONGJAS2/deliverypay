@@ -10,4 +10,204 @@
   gtag('js', new Date());
   gtag('config', 'G-P1WMQVQK4P');
 </script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="택배기사 월수입, 배송 기록, 유류비와 시간당 수익을 계산하는 무료 도구"><title>쿠팡 택배기사 월급·순수익 계산기 | DeliveryPay</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17263b;font:16px system-ui,sans-serif}header{background:#14243b;color:white;padding:28px}main{max-width:1000px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:18px}section{background:white;border:1px solid #dce4ee;border-radius:16px;padding:22px}h1,h2{margin:0 0 15px}label{display:block;margin:10px 0}input{display:block;width:100%;padding:10px;border:1px solid #bac7d5;border-radius:8px;font:inherit}button{background:#175bd3;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer;font:inherit;margin:5px 0}output{display:block;background:#eaf2ff;padding:15px;border-radius:10px;white-space:pre-line;line-height:1.8}small,p{line-height:1.7}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px;border-bottom:1px solid #ddd}footer{padding:24px;text-align:center}.wide{grid-column:1/-1} .del{background:#a22;padding:5px}</style></head><body><header><h1>DeliveryPay</h1>배송기사의 수익과 기록을 한 곳에서</header><main><section><h2>월수입 · 순수익 계산기</h2><label>하루 배송량<input id="qty" type="number" min="0" value="300"></label><label>건당 단가 (원)<input id="rate" type="number" min="0" value="750"></label><label>월 근무일<input id="days" type="number" min="0" max="31" value="22"></label><label>월 업무 비용 (원)<input id="cost" type="number" min="0" value="500000"></label><label>하루 근무시간<input id="hours" type="number" min="0" step="0.5" value="8"></label><output id="result"></output><small>입력한 단가 기준의 추정치입니다. 부가세·소득세 등은 별도이며 실제 정산액과 다를 수 있습니다.</small></section><section><h2>유류비 계산기</h2><label>월 주행거리 (km)<input id="km" type="number" min="0" value="2000"></label><label>연비 (km/L)<input id="eff" type="number" min="0.1" step="0.1" value="10"></label><label>리터당 가격 (원)<input id="price" type="number" min="0" value="1600"></label><output id="fuel"></output><p>월 주행거리 ÷ 연비 × 리터당 가격으로 계산합니다.</p></section><section class="wide"><h2>일별 배송 기록</h2><form id="record"><label>배송일<input id="date" type="date" required></label><label>배송량<input id="rq" type="number" min="0" required></label><label>건당 단가 (원)<input id="rr" type="number" min="0" required></label><label>당일 업무 비용 (원)<input id="rc" type="number" min="0" value="0" required></label><button>기록 저장 / 수정</button></form><label>조회할 월<input id="month" type="month"></label><output id="summary"></output><div style="overflow:auto"><table><thead><tr><th>날짜</th><th>물량</th><th>매출</th><th>비용</th><th>삭제</th></tr></thead><tbody id="rows"></tbody></table></div><button id="csv">월 정산표 CSV 다운로드</button><p><small>같은 날짜를 저장하면 기존 기록을 교체합니다. 기록은 이 브라우저에만 저장되며 기기 변경이나 브라우저 데이터 삭제 시 사라질 수 있습니다.</small></p></section><section class="wide"><h2>이용 안내 및 개인정보</h2><p>DeliveryPay는 배송량과 단가를 기준으로 예상 수입을 계산하는 무료 도구입니다. 월 업무 비용에는 유류비, 차량 보험료, 정비비 등을 입력할 수 있습니다. 계산 결과는 세무 신고 자료가 아닌 참고용입니다.</p><p>현재 버전은 회원가입 없이 작동하며 입력한 배송 기록을 브라우저의 로컬 저장소에 보관합니다. 사이트 운영 서버에는 이 기록을 별도로 전송하지 않습니다. 호스팅 제공자는 서비스 운영을 위한 접속 정보를 처리할 수 있습니다. Google Analytics로 방문 통계를 확인하며 Google AdSense로 광고를 게재할 수 있습니다. Google 및 광고 파트너는 이용 분석과 광고 제공·측정을 위해 쿠키와 유사 기술을 사용할 수 있습니다.</p><p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 데이터 사용 안내</a> · <a href="https://myadcenter.google.com/">Google 광고 설정</a></p></section></main><footer>DeliveryPay · 무료 배송 수익 관리 도구</footer><script>const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0),won=x=>Math.round(x).toLocaleString('ko-KR')+'원';function calc(){let gross=n('qty')*n('rate')*n('days'),net=gross-n('cost'),h=n('days')*n('hours');$('result').textContent='예상 월매출: '+won(gross)+'\n비용 차감 후: '+won(net)+'\n시간당 수익: '+(h?won(net/h):'계산 불가');$('fuel').textContent=n('eff')?won(n('km')/n('eff')*n('price')):'연비를 입력하세요';}document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();let data=[];try{data=JSON.parse(localStorage.getItem('deliverypay-records')||'[]');if(!Array.isArray(data))data=[]}catch{}const today=new Date();const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');$('date').value=localDate;$('month').value=localDate.slice(0,7);$('rr').value=$('rate').value;function save(next){try{localStorage.setItem('deliverypay-records',JSON.stringify(next));data=next;return true}catch{alert('브라우저에 저장할 수 없습니다.');return false}}function selected(){return data.filter(r=>r.date.startsWith($('month').value)).sort((a,b)=>a.date.localeCompare(b.date))}function render(){let list=selected(),gross=0,cost=0,qty=0;$('rows').replaceChildren();for(const r of list){gross+=r.qty*r.rate;cost+=r.cost;qty+=r.qty;let tr=document.createElement('tr');for(const v of [r.date,r.qty,won(r.qty*r.rate),won(r.cost)]){let td=document.createElement('td');td.textContent=v;tr.append(td)}let td=document.createElement('td'),b=document.createElement('button');b.textContent='삭제';b.className='del';b.onclick=()=>{if(confirm('이 기록을 삭제할까요?')&&save(data.filter(x=>x.date!==r.date)))render()};td.append(b);tr.append(td);$('rows').append(tr)}$('summary').textContent='근무 '+list.length+'일 · 배송 '+qty.toLocaleString()+'건\n매출 '+won(gross)+' · 비용 차감 후 '+won(gross-cost)}$('record').onsubmit=e=>{e.preventDefault();let date=$('date').value;if(data.some(r=>r.date===date)&&!confirm('기존 기록을 교체할까요?'))return;if(save([...data.filter(r=>r.date!==date),{date,qty:n('rq'),rate:n('rr'),cost:n('rc')}])){$('month').value=date.slice(0,7);render()}};$('month').onchange=render;$('csv').onclick=()=>{let csv='\ufeff날짜,배송량,단가,매출,비용,비용차감후\n'+selected().map(r=>[r.date,r.qty,r.rate,r.qty*r.rate,r.cost,r.qty*r.rate-r.cost].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='deliverypay-'+$('month').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();</script></body></html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="택배기사 월수입, 배송 기록, 유류비와 시간당 수익을 계산하는 무료 도구"><title>택배기사 월수입·순수익 계산기 | 계산모아24</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#17263b;font:16px/1.65 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{background:#14243b;color:white;padding:28px max(20px,calc(50% - 480px))}
+main{max-width:1000px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:18px}
+section{min-width:0;background:white;border:1px solid #dce4ee;border-radius:16px;padding:22px}
+h1,h2,h3{margin:0 0 12px;line-height:1.4;letter-spacing:-.035em}h1{font-size:clamp(24px,5vw,32px)}h2{font-size:21px}h3{font-size:17px;margin-top:22px}
+p{margin:10px 0}small,.dp-sub{color:#44566c;font-size:14px;line-height:1.7}
+label[hidden]{display:none}label{display:block;margin:10px 0}input{display:block;width:100%;padding:10px;border:1px solid #bac7d5;border-radius:8px;font:inherit;line-height:1.45;background:#fff;color:inherit;margin-top:4px}
+input[aria-invalid=true]{border-color:#b23a28;background:#fff8f6}
+input[type=checkbox]{display:inline-block;width:20px;height:20px;flex-shrink:0;accent-color:#175bd3;margin-top:3px}
+button{background:#175bd3;color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font:inherit;margin:5px 0}
+button:focus-visible,input:focus-visible{outline:solid 3px #2c73ed;outline-offset:2px}
+output{display:block;background:#eaf2ff;padding:15px;border-radius:10px;white-space:pre-line;line-height:1.8;font-variant-numeric:tabular-nums}
+.dp-options{display:flex;align-items:flex-start;gap:9px;color:#1456b3;font-weight:700;cursor:pointer}
+.dp-options+small{display:block}output.dp-error{background:#fff4e9;color:#8e321b}
+.dp-stats{display:grid;gap:10px 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin:15px 0}
+.dp-stats span{display:block;font-size:14px;color:#344f74}.dp-stats strong{display:block;letter-spacing:-.025em;font-size:clamp(21px,4vw,25px);line-height:1.45}
+.dp-stats .dp-net{color:#124dae}.dp-note{padding:12px 15px;background:#edf8f4;border-left:4px solid #137863}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #dfe5ed}th{color:#344f74}
+thead{background:#f2f6fb}.dp-compare td,.dp-compare thead th:not(:first-child){text-align:right}
+#record{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:4px 12px}#record button{grid-column:1/-1}
+.dp-log{overflow:auto;margin:16px 0}.dp-log table{min-width:450px}.dp-log td{white-space:nowrap}
+.dp-scenarios{display:flex;gap:8px;flex-wrap:wrap}.dp-scenarios button{background:#eef4ff;color:#11469f;font-weight:600}
+footer{padding:24px;text-align:center}.wide{grid-column:1/-1}.del{background:#a22;padding:6px 10px}
+@media(max-width:540px){main{padding:12px;gap:12px}section{padding:16px}.dp-stats{grid-template-columns:1fr 1fr}.dp-stats strong{font-size:18px}td,th{font-size:14px;padding:8px 3px}input[type=date],input[type=month]{min-width:0;max-width:100%;-webkit-appearance:none}}
+@media(max-width:360px){.dp-stats{grid-template-columns:1fr}}
+</style><link rel="canonical" href="https://deliverypay.calcmoa24.com/"><style>
+.cm-read,.cm-links{box-sizing:border-box;max-width:880px;width:calc(100% - 32px);margin:20px auto 26px;grid-column:1/-1;text-align:left;color:#183047;font:1rem/1.8 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.cm-read{padding:clamp(18px,4vw,32px);border:1px solid #d5e1e9;border-radius:16px;background:#fff}
+.cm-read .cm-kicker,.cm-links strong{display:block;color:#08645c;font-size:.87rem;font-weight:760;letter-spacing:.025em}
+.cm-read h2{font-size:clamp(1.26rem,3.6vw,1.55rem);font-weight:780;color:#132d47;margin:6px 0 14px;line-height:1.45;letter-spacing:-.035em}
+.cm-read p{font-size:1rem;line-height:1.8;color:#293f53;margin:10px 0 14px}
+.cm-read .cm-sum{background:#edf8f5;color:#134944;padding:16px 18px;border-left:4px solid #168276;border-radius:2px 10px 10px 2px;font-weight:600;font-variant-numeric:tabular-nums}
+.cm-read details{margin:18px 0 0;border-top:1px solid #dbe5e9;padding:14px 0 0}
+.cm-read summary{cursor:pointer;font-weight:740;line-height:1.6;color:#123556}
+.cm-read a,.cm-links a{font-size:.95rem;color:#13528a;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.cm-read .cm-source{margin-bottom:0;font-size:.93rem}
+.cm-read button.cm-try{border-radius:9px;line-height:1.5;border:1px solid #066c65;display:inline-block;cursor:pointer;font-size:1rem;width:auto;color:white;background:#066c65;margin:3px 0;padding:10px 18px;font-weight:700}
+.cm-links{border-top:1px solid #c6d6e0;padding:18px 4px 0}
+.cm-links a{display:inline-block;margin:4px 17px 6px 0;padding:4px 0}
+.cm-links .cm-home{font-weight:700;color:#163954}
+.cm-top{display:block;font-weight:650;font-size:.96rem;color:inherit;text-underline-offset:3px;margin-bottom:6px}
+.cm-back{display:block;margin:4px 0 12px;font-size:.95rem;color:#16538a}
+.cm-read a:focus-visible,.cm-try:focus-visible,.cm-links a:focus-visible{outline:3px solid #dd8111;outline-offset:3px}
+.cm-read,.cm-links,section,form{scroll-margin-top:20px}
+.cm-read [hidden]{display:none!important}
+@media(max-width:560px){.cm-read,.cm-links{width:calc(100% - 24px)}.cm-links a{display:block}.cm-read .cm-sum{padding:14px}}
+</style></head>
+<body>
+<header><a class="cm-top" style="color:white" href="https://calcmoa24.com/">계산모아24 홈</a><h1>택배기사 월수입·순수익 계산기</h1>DeliveryPay · 하루 배송량과 실제 업무비로 한 달 수익을 비교해 보세요.</header>
+<main>
+<section>
+<h2>배송 조건</h2>
+<p class="dp-sub">정산서에서 실제로 단가가 적용되는 건수를 확인하세요. 같은 집에 상자 여러 개를 배송해도 정산 단위는 계약에 따라 다를 수 있어요.</p>
+<label>하루 평균 배송량 (건)<input id="qty" type="number" min="0" value="300" required inputmode="numeric"></label>
+<label>건당 단가 (원)<input id="rate" type="number" min="1" value="750" required inputmode="numeric"></label>
+<label>월 근무일 (1~31일)<input id="days" type="number" min="1" max="31" value="22" required inputmode="numeric"></label>
+<label>하루 근무시간 (시간)<input id="hours" type="number" min="0.01" max="24" step="0.01" value="8" required inputmode="decimal"></label>
+<small>7시간 30분은 7.5로 입력하세요. 구역별 시간당 수익을 비교할 때는 상차·대기·복귀 시간을 같은 기준으로 포함하세요.</small>
+</section>
+<section>
+<h2>월 업무 비용과 유류비</h2>
+<label class="dp-options"><input type="checkbox" id="includeFuel">주행거리로 계산한 유류비를 비용에 더하기</label>
+<small id="modeHelp"></small>
+<label id="totalField">유류비를 포함한 월 총비용 (원)<input id="cost" type="number" min="0" value="500000" required inputmode="numeric"></label>
+<label id="otherField" hidden>유류비를 뺀 월 업무 비용 (원)<input id="otherCost" type="number" min="0" value="180000" required inputmode="numeric"></label>
+<h3>유류비 계산기</h3>
+<label>월 업무 주행거리 (km)<input id="km" type="number" min="0" step="0.01" value="2000" required inputmode="decimal"></label>
+<label>실제 연비 (km/L)<input id="eff" type="number" min="0.01" step="0.01" value="10" required inputmode="decimal"></label>
+<label>리터당 가격 (원)<input id="price" type="number" min="0.01" step="0.01" value="1600" required inputmode="decimal"></label>
+<output id="fuel"></output>
+<small>월 주행거리 ÷ 연비 × 리터당 가격으로 계산해요.</small>
+</section>
+<section class="wide">
+<h2>이번 달 예상 수익</h2>
+<output id="result" class="dp-stats" aria-live="polite"></output>
+<p id="breakdown"></p>
+<p class="dp-sub">입력한 단가 그대로 월매출을 계산하고 등록한 비용만 빼요. 부가세·소득세와 별도 수당은 자동 반영하지 않아요. 월 유류비는 원 단위로 반올림해 더하고, 건당·시간당 수익도 원 단위로 반올림해 표시해요.</p>
+<h3>목표 수익을 내려면 하루 몇 건이 필요할까요?</h3>
+<label>비용 차감 후 월 목표액 (원)<input id="target" type="number" min="0" value="4500000" required inputmode="numeric"></label>
+<output id="needed"></output>
+<small>목표액에 월 총비용을 더하고 건당 단가와 근무일로 나눈 뒤 하루 단위로 올림해요. 배송량이 늘어 주행거리나 근무시간이 길어지면 해당 값도 바꿔서 비교하세요.</small>
+</section>
+<section id="case" class="wide">
+<h2>배송일을 이틀 늘리면 얼마나 더 남을까요?</h2>
+<p>하루 300건을 건당 750원에 배송하고 8시간씩 일하는 가상의 구역을 비교해 볼게요. 하루 이동 거리는 100km, 연비는 10km/L, 기름값은 L당 1,600원으로 잡았어요. 보험료와 정비비 등 나머지 비용은 월 18만 원으로 같다고 가정해요.</p>
+<table class="dp-compare" aria-label="월 20일과 22일 근무 예시">
+<thead><tr><th scope="col">한 달 기준</th><th scope="col">20일 근무</th><th scope="col">22일 근무</th></tr></thead>
+<tbody>
+<tr><th scope="row">배송량</th><td>6,000건</td><td>6,600건</td></tr>
+<tr><th scope="row">매출</th><td>4,500,000원</td><td>4,950,000원</td></tr>
+<tr><th scope="row">유류비</th><td>320,000원</td><td>352,000원</td></tr>
+<tr><th scope="row">총비용</th><td>500,000원</td><td>532,000원</td></tr>
+<tr><th scope="row">남는 금액</th><td><strong>4,000,000원</strong></td><td><strong>4,418,000원</strong></td></tr>
+<tr><th scope="row">시간당</th><td>25,000원</td><td>25,102원</td></tr>
+</tbody></table>
+<p class="dp-note">이틀간 매출은 45만 원 늘지만 주행거리도 200km 늘어 기름값이 3만 2천 원 더 들어요. 추가로 일한 16시간에 남는 돈은 총 41만 8천 원, 시간당 26,125원이에요.</p>
+<p class="dp-sub">버튼을 누르면 위쪽 배송 조건과 비용이 예시로 바뀌어요. 저장한 배송 기록은 그대로 유지돼요.</p>
+<div class="dp-scenarios"><button type="button" data-days="20">20일 예시 적용</button><button type="button" data-days="22">22일 예시 적용</button></div>
+<h3>물량별 단가가 다르면 어떻게 하나요?</h3>
+<p>하루에 기본 단가로 200건을 750원씩, 특별 단가로 100건을 900원씩 정산받으면 매출은 24만 원이에요. 이 금액을 300건으로 나눈 800원이 건당 평균이에요. 월별로는 그달 배송 매출 합계를 정산 건수로 나누세요. 평균 단가가 원 단위로 나누어떨어지지 않으면 반올림으로 인한 차이가 생겨요.</p>
+<h3>매출이 같은 두 구역이라면 무엇을 비교할까요?</h3>
+<p>아파트 밀집 구역은 이동 거리가 짧아도 승강기 대기가 길 수 있어요. 주택 구역은 주차할 곳을 찾거나 다음 주소로 이동하는 시간이 길어지기도 해요. 각 구역의 실제 주행거리와 총 업무시간을 따로 입력하고 비용을 뺀 시간당 수익을 비교하세요.</p>
+</section>
+<section class="wide"><h2>일별 배송 기록</h2>
+<p>위 예상 계산과 별도로 정산서의 실제 수치를 기록합니다. 월 보험료를 하루 비용에 나눠 넣었다면 월말에 한 번 더 넣지 마세요.</p>
+<form id="record">
+<label>배송일<input id="date" type="date" required></label>
+<label>배송량 (건)<input id="rq" type="number" min="0" required inputmode="numeric"></label>
+<label>건당 단가 (원)<input id="rr" type="number" min="1" required inputmode="numeric"></label>
+<label>당일 업무 비용 (원)<input id="rc" type="number" min="0" value="0" required inputmode="numeric"></label>
+<button>기록 저장 / 수정</button></form>
+<label>조회할 월<input id="month" type="month"></label>
+<output id="summary"></output><div class="dp-log"><table><thead><tr><th>날짜</th><th>물량</th><th>매출</th><th>비용</th><th>삭제</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button id="csv">월 정산표 CSV 다운로드</button><p><small>같은 날짜를 저장하면 기존 기록을 교체합니다. 기록은 이 브라우저에만 저장되며 기기 변경이나 브라우저 데이터 삭제 시 사라질 수 있습니다.</small></p></section>
+<div class="cm-links" style="width:100%" role="navigation" aria-label="관련 계산기"><strong>함께 쓰면 좋은 계산기</strong><a href="https://fuel.calcmoa24.com/">연비·주유비 계산기</a><a href="https://carcost.calcmoa24.com/">자동차 유지비 계산기</a><a href="https://profit.calcmoa24.com/">자영업 순수익 계산기</a><br><a class="cm-home" href="https://calcmoa24.com/#tools">전체 계산기 보기</a><a href="https://calcmoa24.com/#guides">생활 속 계산 사례</a><a href="https://calcmoa24.com/#privacy">개인정보 및 광고 안내</a></div><section class="wide"><h2>이용 안내 및 개인정보</h2><p>DeliveryPay는 배송량과 단가를 기준으로 예상 수입을 계산하는 무료 도구입니다. 정산서에 표시된 단가를 직접 입력합니다. 플랫폼별 수수료나 부가세, 소득세를 따로 계산하지 않으며 세무 신고용으로 사용할 수 없습니다.</p><p>현재 버전은 회원가입 없이 작동하며 입력한 배송 기록을 브라우저의 로컬 저장소에 보관합니다. 사이트 운영 서버에는 이 기록을 별도로 전송하지 않습니다. 호스팅 제공자는 서비스 운영을 위한 접속 정보를 처리할 수 있습니다. Google Analytics로 방문 통계를 확인하며 Google AdSense로 광고를 게재할 수 있습니다. Google 및 광고 파트너는 이용 분석과 광고 제공·측정을 위해 쿠키와 유사 기술을 사용할 수 있습니다.</p><p><a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google의 데이터 사용 안내</a> · <a href="https://myadcenter.google.com/">Google 광고 설정</a></p></section></main><footer>DeliveryPay · 무료 배송 수익 관리 도구</footer><script>
+const $=id=>document.getElementById(id),n=id=>Number($(id).value),won=x=>x.toLocaleString('ko-KR')+'원';
+const limit=BigInt(Number.MAX_SAFE_INTEGER);
+function roundRatio(num,den){
+  const magnitude=num<0n?-num:num;
+  return (num<0n?-1n:1n)*((2n*magnitude+den)/(2n*den));
+}
+function readField(id,label,min=0,max=Number.MAX_SAFE_INTEGER,places=0){
+  const input=$(id),raw=input.value.trim();
+  const pattern=places?/^\d*\.?\d{0,2}$/:/^\d+$/;
+  const bad=raw===''||raw==='.'||!pattern.test(raw)||n(id)<min||n(id)>max||!Number.isSafeInteger(Math.round(n(id)*10**places));
+  input.setAttribute('aria-invalid',String(bad));
+  if(bad){
+    if(id==='days')throw Error('월 근무일을 1~31일 사이의 정수로 입력하세요.');
+    if(id==='hours')throw Error('하루 근무시간은 0.01~24시간 범위에서 소수 둘째 자리까지 입력하세요.');
+    if(raw==='')throw Error(label+' 항목에 값을 입력하세요.');
+    throw Error(label+' 항목은 '+min+' 이상으로 '+(places?'소수 둘째 자리까지':'정수로')+' 입력하세요.');
+  }
+  if(!places)return BigInt(raw);
+  const [whole,decimal='']=raw.split('.');
+  return BigInt(whole||'0')*100n+BigInt(decimal.padEnd(2,'0'));
+}
+function estimateFuel(){
+  const distance=readField('km','월 주행거리',0,Infinity,2);
+  const efficiency=readField('eff','연비',0.01,Infinity,2);
+  const price=readField('price','리터당 가격',0.01,Infinity,2);
+  const cost=roundRatio(distance*price,efficiency*100n);
+  if(cost>limit)throw Error('주행거리, 연비, 가격의 단위를 확인하세요.');
+  return cost;
+}
+function output(id,content,error=false){
+  const el=$(id);el.classList.toggle('dp-error',error);el.textContent=content;
+}
+function calc(){
+  const use=$('includeFuel').checked;
+  $('totalField').hidden=use;
+  $('otherField').hidden=!use;
+  $('cost').disabled=use;
+  $('otherCost').disabled=!use;
+  $('modeHelp').textContent=use?'보험료·정비비 등 기름값을 제외한 비용만 입력하세요. 기본 18만 원은 예시예요. 아래 유류비가 자동 반영돼요.':'기름값까지 합친 총액을 입력하세요. 아래 유류비 계산은 비교용이에요.';
+  let fuel;
+  try {
+    fuel=estimateFuel();
+    output('fuel','월 유류비 '+won(fuel)+(use?' · 총비용에 포함':' · 참고용'));
+  } catch(e){output('fuel',e.message,true)}
+  let q,r,d,c;
+  try{
+    q=readField('qty','하루 배송량');r=readField('rate','건당 단가',1);
+    d=readField('days','월 근무일',1,31);
+    const h=readField('hours','하루 근무시간',0.01,24,2);
+    const other=readField(use?'otherCost':'cost','월 업무 비용');
+    if(use&&fuel===undefined)throw Error('유류비 입력값을 확인하면 예상 수익이 계산돼요.');
+    c=other+(use?fuel:0n);
+    const gross=q*r*d,net=gross-c,hourly=roundRatio(net*100n,h*d);
+    if(gross>limit||c>limit)throw Error('단가·배송량·비용의 단위를 다시 확인하세요.');
+    output('result','');
+    const stats=[['예상 월매출',won(gross)],['월 총비용',won(c)],['비용 차감 후',won(net)],['시간당 수익',won(hourly)]];
+    for(const [label,value] of stats){
+      const field=document.createElement('div'),name=document.createElement('span'),amount=document.createElement('strong');
+      name.textContent=label;amount.textContent=value;
+      if(label==='비용 차감 후')amount.className='dp-net';
+      field.append(name,amount);$('result').append(field);
+    }
+    $('breakdown').textContent='월 '+(q*d).toLocaleString('ko-KR')+'건 × '+won(r)+' − '+(use?'(기타 비용 '+won(other)+' + 유류비 '+won(fuel)+')':'총비용 '+won(c))+' = '+won(net)+'. '+(q?'건당 수익은 '+won(roundRatio(net,q*d))+'입니다.':'배송이 없어서 건당 수익을 표시할 수 없어요.');
+  }catch(e){
+    output('result',e.message,true);$('breakdown').textContent='';output('needed','먼저 배송 조건과 비용을 확인하세요.');return;
+  }
+  try{
+    const target=readField('target','월 목표액');
+    const required=(target+c+d*r-1n)/(d*r),extra=required-q;
+    output('needed','하루 최소 '+required.toLocaleString('ko-KR')+'건 · '+(extra>0n?'현재보다 하루 '+extra.toLocaleString('ko-KR')+'건 더 필요해요.':'현재 조건으로 목표에 도달해요.'));
+  }catch(e){output('needed',e.message,true)}
+}
+for(const id of ['qty','rate','days','hours','cost','otherCost','km','eff','price','target'])$(id).addEventListener('input',calc);
+$('includeFuel').addEventListener('change',calc);
+document.querySelectorAll('[data-days]').forEach(button=>button.addEventListener('click',()=>{
+  const days=Number(button.dataset.days);
+  for(const [id,value] of Object.entries({qty:300,rate:750,days,hours:8,otherCost:180000,km:days*100,eff:10,price:1600}))$(id).value=String(value);
+  $('includeFuel').checked=true;calc();
+  $('result').scrollIntoView({block:'center'});
+}));
+calc();
+
+let data=[];try{data=JSON.parse(localStorage.getItem('deliverypay-records')||'[]');if(!Array.isArray(data))data=[]}catch{}const today=new Date();const localDate=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');$('date').value=localDate;$('month').value=localDate.slice(0,7);$('rr').value=$('rate').value;function save(next){try{localStorage.setItem('deliverypay-records',JSON.stringify(next));data=next;return true}catch{alert('브라우저에 저장할 수 없습니다.');return false}}function selected(){if(!/^\d{4,}-\d{2}$/.test($('month').value))return [];return data.filter(r=>r.date.startsWith($('month').value)).sort((a,b)=>a.date.localeCompare(b.date))}function render(){let list=selected(),gross=0,cost=0,qty=0;$('rows').replaceChildren();for(const r of list){gross+=r.qty*r.rate;cost+=r.cost;qty+=r.qty;let tr=document.createElement('tr');for(const v of [r.date,r.qty,won(r.qty*r.rate),won(r.cost)]){let td=document.createElement('td');td.textContent=v;tr.append(td)}let td=document.createElement('td'),b=document.createElement('button');b.textContent='삭제';b.className='del';b.onclick=()=>{if(confirm('이 기록을 삭제할까요?')&&save(data.filter(x=>x.date!==r.date)))render()};td.append(b);tr.append(td);$('rows').append(tr)}$('summary').textContent='근무 '+list.length+'일 · 배송 '+qty.toLocaleString()+'건\n매출 '+won(gross)+' · 비용 차감 후 '+won(gross-cost)}$('record').onsubmit=e=>{e.preventDefault();if(![n('rq'),n('rr'),n('rc'),n('rr')*n('rq')].every(Number.isSafeInteger)||n('rq')<0||n('rr')<=0||n('rc')<0){alert('건수와 단가, 비용을 원·건 단위 정수로 확인하세요.');return}let date=$('date').value;if(data.some(r=>r.date===date)&&!confirm('기존 기록을 교체할까요?'))return;if(save([...data.filter(r=>r.date!==date),{date,qty:n('rq'),rate:n('rr'),cost:n('rc')}])){$('month').value=date.slice(0,7);render()}};$('month').onchange=render;$('csv').onclick=()=>{if(!selected().length){alert('조회할 월에 저장된 기록이 없어요.');return}let csv='\ufeff날짜,배송량,단가,매출,비용,비용차감후\n'+selected().map(r=>[r.date,r.qty,r.rate,r.qty*r.rate,r.cost,r.qty*r.rate-r.cost].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='deliverypay-'+$('month').value+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();</script></body></html>
